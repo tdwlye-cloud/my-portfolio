@@ -1,0 +1,95 @@
+{% macro heading(item) %}
+  <p class="label">{{ item.dates }}</p>
+  <div>
+    <h3>{{ item.title }}</h3>
+    {% if item.place %}<p>{{ item.place }}</p>{% endif %}
+  </div>
+{% endmacro %}
+
+{% macro show(items) %}
+  {% for item in items %}
+  {% if item.points %}
+  <details {% if loop.first %}open{% endif %}>
+    <summary>{{ heading(item) }}</summary>
+    <ul>
+      {% for point in item.points %}
+      <li>{{ point }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% else %}
+  <article>{{ heading(item) }}</article>
+  {% endif %}
+  {% endfor %}
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agnes Toh</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div id="progress"></div>
+<div class="layout">
+
+  <aside>
+    <p class="label">Year 3 Applied Computing in Finance · NTU</p>
+    <h1>Agnes Toh</h1>
+    <p class="tagline">Finance undergraduate with two internships at MAS, most recently in fintech.</p>
+    <p class="status">Open to internships · graduating 2028</p>
+    <nav>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+    </nav>
+    <button id="theme" type="button">☾ Dark mode</button>
+    <p class="links">
+      <a href="mailto:tdwlye@gmail.com">tdwlye@gmail.com</a>
+      <a href="https://linkedin.com/in/agnes-toh-li-wei">LinkedIn ↗</a>
+      <span>Singapore</span>
+    </p>
+  </aside>
+
+  <main>
+    <section id="experience">
+      <h2>Work experience</h2>
+      {{ show(data.JOBS) }}
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      {{ show(data.SCHOOLS) }}
+    </section>
+
+    <section id="achievements">
+      <h2>Competitions &amp; leadership</h2>
+      {{ show(data.ACHIEVEMENTS) }}
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      {% for name, skills in data.SKILLS.items() %}
+      <article>
+        <p class="label">{{ name }}</p>
+        <p>{{ skills }}</p>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I’m experienced in financial operations, systems testing and stakeholder
+      coordination across government, education and corporate sectors. I’m bilingual
+      in English and Chinese.</p>
+    </section>
+  </main>
+
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

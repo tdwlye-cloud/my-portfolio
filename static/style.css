@@ -1,0 +1,105 @@
+:root {
+  --bg: #f5ede0; --glow: #f0d4ac; --text: #3d3d3b; --accent: #8a432b; --line: #d8c8b2;
+}
+:root.dark {
+  --bg: #1d1b1a; --glow: #49382b; --text: #efe6da; --accent: #f0a988; --line: #4a423b;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: radial-gradient(circle at var(--x, 20%) var(--y, 25%), var(--glow), var(--bg) 45%) fixed var(--bg);
+  font: 17px/1.7 Inter, sans-serif;
+}
+a { color: var(--accent); }
+
+#progress {
+  position: fixed; top: 0; left: 0; z-index: 1;
+  width: 100%; height: 4px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+}
+
+.layout {
+  display: grid; grid-template-columns: 2fr 3fr; gap: 64px;
+  max-width: 1300px; margin: 0 auto; padding: 0 48px;
+}
+aside { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 48px 4px 24px; }
+h1 { font-size: 72px; font-weight: 500; line-height: 1.1; margin: 8px 0; }
+h2, h3, .tagline { font-family: Fraunces, serif; line-height: 1.3; }
+h2 { font-size: 48px; margin: 0 0 24px; }
+h3 { font-size: 22px; margin: 0; }
+.tagline { font-size: 24px; }
+.label, nav { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; }
+.status::before { content: "●"; color: #5b9a54; margin-right: 10px; }
+
+nav { margin: 24px 0; }
+nav a { display: flex; align-items: center; gap: 14px; padding: 6px 0; color: inherit; text-decoration: none; }
+nav a::before { content: ""; width: 32px; height: 1px; background: currentColor; transition: width 0.25s; }
+nav a:hover::before, nav a.active::before { width: 64px; }
+nav a.active { color: var(--accent); font-weight: 500; }
+.links a { margin-right: 20px; }
+
+button {
+  font: inherit; font-size: 15px; color: inherit; cursor: pointer;
+  background: none; border: 1px solid currentColor; border-radius: 99px; padding: 6px 16px;
+}
+button:hover { color: var(--bg); background: var(--text); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+section { padding: 48px 0; }
+details, article { border-top: 1px solid var(--line); padding: 18px 0; }
+summary, article { display: grid; grid-template-columns: 190px 1fr 24px; gap: 24px; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; width: 24px; height: 24px; text-align: center; font-size: 24px; line-height: 1; color: var(--accent); transition: rotate 0.25s; }
+details[open] summary::after { rotate: 45deg; }
+summary h3 { transition: translate 0.25s; }
+summary:hover h3 { color: var(--accent); translate: 6px 0; }
+summary p, article p { margin: 2px 0; }
+details ul { list-style: circle; margin: 12px 48px 0 214px; padding-left: 18px; }
+details[open] ul { animation: drop 0.3s; }
+li { margin-bottom: 10px; }
+@keyframes drop { from { opacity: 0; translate: 0 -8px; } }
+
+/* script.js adds .hidden, so the page still works without JavaScript */
+section { transition: opacity 0.6s, translate 0.6s; }
+section.hidden { opacity: 0; translate: 0 32px; }
+
+@media (max-width: 800px) {
+  .layout { display: block; padding: 0 20px; }
+  aside { position: static; height: auto; }
+  h1 { font-size: 48px; }
+  h2 { font-size: 36px; }
+  summary { grid-template-columns: 1fr 24px; gap: 4px; }
+  summary .label { grid-column: 1 / -1; }
+  article { display: block; }
+  details ul { margin: 12px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Single column: intro on top, experience below */
+.layout { display: flex; flex-direction: column; align-items: flex-start; gap: 0; max-width: 960px; padding: 48px 32px; }
+aside { display: contents; }
+h1 { font-size: clamp(56px, 10vw, 104px); }
+.tagline { font-size: 28px; max-width: 640px; margin: 12px 0; }
+main { order: 2; width: 100%; }
+nav {
+  order: 1; position: sticky; top: 4px; z-index: 1;
+  display: flex; gap: 28px; overflow-x: auto;
+  width: 100%; margin: 24px 0 0; padding: 12px 0;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+nav a { flex: none; }
+nav a::before { display: none; }
+nav a:hover, nav a.active { text-decoration: underline; text-underline-offset: 6px; }
+section { scroll-margin-top: 60px; }
+@media (max-width: 800px) {
+  .layout { padding: 32px 20px; }
+  .tagline { font-size: 24px; }
+}
